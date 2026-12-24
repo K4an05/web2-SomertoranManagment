@@ -1,0 +1,8 @@
+-- SQL Server: veritabanınızda bu tablolar yoksa çalıştırın
+CREATE TABLE Users (
+  Id INT IDENTITY PRIMARY KEY, Name NVARCHAR(100) NOT NULL, Email NVARCHAR(256) NOT NULL UNIQUE,
+  PasswordHash NVARCHAR(200) NULL, EmailVerified BIT NOT NULL DEFAULT 0,
+  ResetCodeHash NVARCHAR(200) NULL, ResetExpires DATETIME2 NULL, ResetAttempts INT NOT NULL DEFAULT 0);
+CREATE TABLE Reservations (
+  Id INT IDENTITY PRIMARY KEY, UserId INT NOT NULL REFERENCES Users(Id),
+  [Date] DATE NOT NULL, [Time] TIME NOT NULL, Guests INT NOT NULL);
