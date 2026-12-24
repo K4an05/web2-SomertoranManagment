@@ -1,0 +1,47 @@
+@model List<ContactMessage>
+@{
+    ViewData["Title"] = "İletişim Mesajları";
+}
+<section class="page-hero">
+    <div class="container"><span class="eyebrow">Gelen Kutusu</span><h1>İletişim Mesajları (@Model.Count)</h1></div>
+</section>
+<section class="section-sm">
+    <div class="container">
+        <partial name="_AdminNav" />
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Durum</th><th>Gönderen</th><th>Konu &amp; Mesaj</th><th>Tarih</th><th>İşlem</th></tr></thead>
+                <tbody>
+                    @foreach (var m in Model)
+                    {
+                        <tr>
+                            <td><span class="status-badge @(m.IsRead ? "status-tamamlandi" : "status-beklemede")">@(m.IsRead ? "Okundu" : "Yeni")</span></td>
+                            <td><strong>@m.SenderName</strong><div class="muted" style="font-size:0.78rem;">@m.Email<br />@m.Phone</div></td>
+                            <td style="max-width:340px;"><strong>@m.Subject</strong><div class="muted" style="font-size:0.84rem;">@m.Message</div></td>
+                            <td>@m.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <div class="actions-row">
+                                    @if (!m.IsRead)
+                                    {
+                                        <form asp-action="MarkMessageRead" asp-route-id="@m.Id" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-dark btn-sm">Okundu</button>
+                                        </form>
+                                    }
+                                    <form asp-action="DeleteMessage" asp-route-id="@m.Id" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (Model.Count == 0)
+                    {
+                        <tr><td colspan="5" class="muted text-center">Henüz mesaj yok.</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,50 @@
+@model List<Campaign>
+@{
+    ViewData["Title"] = "Kampanyalar";
+}
+<section class="page-hero">
+    <div class="container"><span class="eyebrow">Etkinlikler &amp; Duyurular</span><h1>Kampanyalar (@Model.Count)</h1></div>
+</section>
+<section class="section-sm">
+    <div class="container">
+        <partial name="_AdminNav" />
+        <div class="panel" style="margin-bottom:28px;">
+            <h2 style="font-size:1.7rem; margin-bottom:14px;">Yeni Kampanya Ekle</h2>
+            <form asp-action="CreateCampaign" method="post">
+                @Html.AntiForgeryToken()
+                <div class="field-grid-2">
+                    <div class="field"><label>Başlık</label><input name="Title" class="input" required /></div>
+                    <div class="field"><label>İndirim % (isteğe bağlı)</label><input name="DiscountPercent" type="number" min="1" max="90" class="input" /></div>
+                </div>
+                <div class="field"><label>Açıklama</label><textarea name="Description" class="textarea" rows="2" required></textarea></div>
+                <div class="field-grid-2">
+                    <div class="field"><label>Başlangıç</label><input name="StartDate" type="date" class="input" value="@DateTime.Today.ToString("yyyy-MM-dd")" required /></div>
+                    <div class="field"><label>Bitiş</label><input name="EndDate" type="date" class="input" value="@DateTime.Today.AddDays(30).ToString("yyyy-MM-dd")" required /></div>
+                </div>
+                <div class="field"><label>Görsel URL</label><input name="ImageUrl" class="input" value="/images/story.jpg" /></div>
+                <button type="submit" class="btn btn-primary">Kampanya Ekle</button>
+            </form>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Başlık</th><th>İndirim</th><th>Tarih Aralığı</th><th>Sil</th></tr></thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td><strong>@c.Title</strong><div class="muted" style="font-size:0.82rem;">@c.Description</div></td>
+                            <td>@(c.DiscountPercent.HasValue ? $"%{c.DiscountPercent}" : "—")</td>
+                            <td>@c.StartDate.ToString("dd.MM.yyyy") – @c.EndDate.ToString("dd.MM.yyyy")</td>
+                            <td>
+                                <form asp-action="DeleteCampaign" asp-route-id="@c.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

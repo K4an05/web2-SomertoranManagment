@@ -1,0 +1,40 @@
+@model List<User>
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Yönetim · Yetkilendirme</span>
+        <h1>Kullanıcılar (@Model.Count)</h1>
+    </div>
+</section>
+
+<section class="section-sm">
+    <div class="container">
+        <partial name="_AdminNav" />
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>ID</th><th>Ad Soyad</th><th>E-posta</th><th>Rol</th><th>Yetki Değiştir</th></tr></thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>@u.Id</td>
+                            <td><strong>@u.Name</strong></td>
+                            <td>@u.Email</td>
+                            <td><span class="status-badge @(u.Role == "Admin" ? "status-admin" : "status-user")">@u.Role</span></td>
+                            <td>
+                                <form asp-action="ToggleUserRole" asp-route-id="@u.Id" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-outline-dark btn-sm">
+                                        @(u.Role == "Admin" ? "User Yap" : "Admin Yap")
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,22 @@
+@model ForgotPasswordViewModel
+@{
+    ViewData["Title"] = "Şifremi Unuttum";
+}
+<section class="section">
+    <div class="container">
+        <div class="auth-wrap panel">
+            <span class="eyebrow">Hesap Kurtarma</span>
+            <h1 class="section-title" style="font-size:2.4rem;">Şifremi Unuttum</h1>
+            <p class="muted">Kayıtlı e-posta adresinizi girin, size 6 haneli doğrulama kodu gönderelim.</p>
+            <form asp-controller="Auth" asp-action="Forgot" method="post" class="mt-md">
+                @Html.AntiForgeryToken()
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="input" />
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+                <button type="submit" class="btn btn-dark btn-full">Doğrulama Kodu Gönder</button>
+            </form>
+        </div>
+    </div>
+</section>

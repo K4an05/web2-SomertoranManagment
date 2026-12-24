@@ -1,0 +1,32 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+<section class="section">
+    <div class="container">
+        <div class="auth-wrap panel">
+            <span class="eyebrow">Hoş Geldiniz</span>
+            <h1 class="section-title" style="font-size:2.4rem;">Giriş Yap</h1>
+            <form asp-controller="Auth" asp-action="Login" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly"></div>
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="input" autocomplete="email" placeholder="ornek@eposta.com" />
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" class="input" autocomplete="current-password" placeholder="••••••••" />
+                    <span asp-validation-for="Password" class="field-error"></span>
+                </div>
+                <button type="submit" class="btn btn-dark btn-full">Giriş Yap</button>
+            </form>
+            <div class="mt-md" style="display:flex; justify-content:space-between; font-size:0.88rem;">
+                <a asp-controller="Auth" asp-action="Forgot" style="color:var(--bronze);">Şifremi unuttum</a>
+                <a asp-controller="Auth" asp-action="Register" style="color:var(--ink); font-weight:600;">Yeni hesap oluştur →</a>
+            </div>
+        </div>
+    </div>
+</section>

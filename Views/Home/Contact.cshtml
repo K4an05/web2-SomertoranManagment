@@ -1,0 +1,61 @@
+@model ContactFormViewModel
+@inject IConfiguration Cfg
+@{
+    ViewData["Title"] = "İletişim";
+}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Özel Etkinlik · Grup Rezervasyonu · Sorular</span>
+        <h1>İletişim</h1>
+        <p>Özel davetler, kurumsal akşam yemekleri veya önerileriniz için bize doğrudan yazabilirsiniz.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container split-grid" style="align-items:start;">
+        <div class="panel">
+            <h2 style="font-size:2rem; margin-bottom:20px;">Mesaj Gönderin</h2>
+            <form asp-controller="Home" asp-action="Contact" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly"></div>
+                <div class="field-grid-2">
+                    <div class="field">
+                        <label asp-for="SenderName"></label>
+                        <input asp-for="SenderName" class="input" />
+                        <span asp-validation-for="SenderName" class="field-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Phone"></label>
+                        <input asp-for="Phone" class="input" placeholder="05xx xxx xx xx" />
+                        <span asp-validation-for="Phone" class="field-error"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="input" />
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Subject"></label>
+                    <input asp-for="Subject" class="input" placeholder="Örn: 10 kişilik özel akşam yemeği" />
+                    <span asp-validation-for="Subject" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Message"></label>
+                    <textarea asp-for="Message" class="textarea" rows="5"></textarea>
+                    <span asp-validation-for="Message" class="field-error"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Mesajı Gönder</button>
+            </form>
+        </div>
+
+        <div class="panel" style="background:var(--obsidian); color:var(--ivory);">
+            <span class="eyebrow">Ulaşım &amp; Saatler</span>
+            <h2 style="font-size:2rem; margin-bottom:18px; color:var(--ivory);">Bizi Ziyaret Edin</h2>
+            <p><strong>Adres</strong><br />@(Cfg["Restaurant:Address"])</p>
+            <p class="mt-md"><strong>Telefon</strong><br />@(Cfg["Restaurant:Phone"])</p>
+            <p class="mt-md"><strong>E-posta</strong><br />@(Cfg["Restaurant:Email"])</p>
+            <p class="mt-md"><strong>Çalışma Saatleri</strong><br />@(Cfg["Restaurant:Hours"])<br /><span class="muted">Pazartesi kapalı</span></p>
+        </div>
+    </div>
+</section>

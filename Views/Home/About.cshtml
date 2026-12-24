@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Hikâyemiz";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Vizyon · Misyon · Zanaat</span>
+        <h1>Anadolu’nun hafızası, çağdaş bir sofrada.</h1>
+        <p>Geleneksel tarifleri nostaljik bir kalıpta dondurmak yerine, mevsimin en dürüst malzemeleriyle yeniden yaşatıyoruz.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container split-grid">
+        <div class="editorial-frame reveal">
+            <img src="~/images/story.jpg" alt="Mutfağımızdan görünüm" />
+        </div>
+        <div class="reveal">
+            <span class="eyebrow">Vizyonumuz</span>
+            <h2 class="section-title">Şehrin en güvenilir ve ilham veren gastronomi durağı olmak.</h2>
+            <p class="section-lead">
+                Türkiye’nin yedi bölgesinden küçük çiftçileri, zanaatkâr mandıraları ve organik bağları
+                tek bir menü etrafında buluşturarak Anadolu mutfağını uluslararası ölçekte temsil eden
+                sürdürülebilir bir mutfak kültürü kuruyoruz.
+            </p>
+            <div class="mt-lg">
+                <span class="eyebrow">Misyonumuz</span>
+                <p class="section-lead">
+                    Mevsiminde malzeme, şeffaf açık mutfak, yalın sunum ve içten misafirperverlikle
+                    kapımızdan giren her konuğu unutulmaz bir lezzet yolculuğunda evinde hissettirmek.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-ivory">
+    <div class="container">
+        <div class="stat-grid reveal">
+            <div class="stat-card">
+                <small>Kuruluş</small>
+                <strong>2016</strong>
+            </div>
+            <div class="stat-card">
+                <small>Yerel Üretici</small>
+                <strong>42+</strong>
+            </div>
+            <div class="stat-card">
+                <small>Masa Kapasitesi</small>
+                <strong>48</strong>
+            </div>
+            <div class="stat-card">
+                <small>Servis Dili</small>
+                <strong>TR / EN</strong>
+            </div>
+        </div>
+        <div class="text-center mt-lg">
+            <a asp-controller="Menu" asp-action="Index" class="btn btn-dark" style="margin-right:12px;">Menüyü Keşfet</a>
+            <a asp-controller="Reservations" asp-action="Index" class="btn btn-primary">Masa Ayırt</a>
+        </div>
+    </div>
+</section>

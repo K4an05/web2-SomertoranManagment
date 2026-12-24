@@ -1,0 +1,63 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Yönetici Alanı · 15 Tablo SQL Server</span>
+        <h1>Yönetim Paneli</h1>
+        <p>Yemekler, saat başı rezervasyonlar, kampanyalar, iletişim mesajları ve yorumlar tek merkezde.</p>
+    </div>
+</section>
+
+<section class="section-sm">
+    <div class="container">
+        <partial name="_AdminNav" />
+        <div class="stat-grid">
+            <div class="stat-card"><small>Yemek</small><strong>@Model.DishCount</strong><a asp-action="CreateDish" class="link-arrow mt-sm">+ Ekle →</a></div>
+            <div class="stat-card"><small>Rezervasyon</small><strong>@Model.ReservationCount</strong><span class="muted">@Model.PendingReservationCount onay bekliyor</span></div>
+            <div class="stat-card"><small>Kampanya / Masa</small><strong>@Model.CampaignCount / @Model.TableCount</strong><a asp-action="Campaigns" class="link-arrow mt-sm">Yönet →</a></div>
+            <div class="stat-card"><small>Mesaj / Yorum</small><strong>@Model.UnreadMessagesCount / @Model.ReviewCount</strong><span class="muted">Okunmamış mesaj / yorum</span></div>
+        </div>
+
+        <div class="split-grid" style="align-items:start;">
+            <div>
+                <h2 style="font-size:1.8rem; margin-bottom:14px;">Son Rezervasyonlar</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Misafir</th><th>Tarih &amp; Saat</th><th>Masa</th><th>Durum</th></tr></thead>
+                        <tbody>
+                            @foreach (var r in Model.UpcomingReservations)
+                            {
+                                <tr>
+                                    <td>@(r.User?.Name ?? $"#{r.UserId}")</td>
+                                    <td>@r.Day?.Date.ToString("dd.MM.yyyy") · @r.Hour?.Label</td>
+                                    <td>@r.Table?.TableNo</td>
+                                    <td><span class="status-badge status-beklemede">@r.Status</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div>
+                <h2 style="font-size:1.8rem; margin-bottom:14px;">Son Yorumlar</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Kullanıcı</th><th>Yemek</th><th>Puan</th></tr></thead>
+                        <tbody>
+                            @foreach (var rev in Model.RecentReviews)
+                            {
+                                <tr>
+                                    <td>@(rev.User?.Name ?? $"#{rev.UserId}")</td>
+                                    <td>@rev.Dish?.Name</td>
+                                    <td class="stars-display">@(new string('★', rev.Rating))</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

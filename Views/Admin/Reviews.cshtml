@@ -1,0 +1,35 @@
+@model List<Review>
+@{
+    ViewData["Title"] = "Yorum Moderasyonu";
+}
+<section class="page-hero">
+    <div class="container"><span class="eyebrow">Yönetim · Moderasyon</span><h1>Tüm Yorumlar (@Model.Count)</h1></div>
+</section>
+<section class="section-sm">
+    <div class="container">
+        <partial name="_AdminNav" />
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Kullanıcı</th><th>Yemek</th><th>Puan</th><th>Yorum</th><th>Tarih</th><th>Sil</th></tr></thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td>@(r.User?.Name ?? $"#{r.UserId}")</td>
+                            <td><a asp-controller="Menu" asp-action="Details" asp-route-slug="@r.Dish?.Slug" style="color:var(--bronze);">@r.Dish?.Name</a></td>
+                            <td class="stars-display">@(new string('★', r.Rating))</td>
+                            <td style="max-width:340px;">@r.Comment</td>
+                            <td>@r.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                            <td>
+                                <form asp-action="DeleteReview" asp-route-id="@r.Id" method="post" data-confirm="Silinsin mi?">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,12 @@
+@{
+    var act = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+}
+<nav class="admin-nav">
+    <a asp-controller="Admin" asp-action="Index" class="@(act == "Index" ? "active" : "")">Genel Bakış</a>
+    <a asp-controller="Admin" asp-action="Dishes" class="@(act is "Dishes" or "CreateDish" or "EditDish" ? "active" : "")">Yemekler</a>
+    <a asp-controller="Admin" asp-action="Reservations" class="@(act == "Reservations" ? "active" : "")">Rezervasyonlar</a>
+    <a asp-controller="Admin" asp-action="Reviews" class="@(act == "Reviews" ? "active" : "")">Yorumlar</a>
+    <a asp-controller="Admin" asp-action="Campaigns" class="@(act == "Campaigns" ? "active" : "")">Kampanyalar</a>
+    <a asp-controller="Admin" asp-action="Messages" class="@(act == "Messages" ? "active" : "")">Mesajlar</a>
+    <a asp-controller="Admin" asp-action="Users" class="@(act == "Users" ? "active" : "")">Kullanıcılar</a>
+</nav>

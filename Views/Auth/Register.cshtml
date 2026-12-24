@@ -1,0 +1,49 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Üye Ol";
+}
+<section class="section">
+    <div class="container">
+        <div class="auth-wrap panel">
+            <span class="eyebrow">Ayrıcalıklı Rezervasyon</span>
+            <h1 class="section-title" style="font-size:2.4rem;">Üye Ol</h1>
+            <form asp-controller="Auth" asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly"></div>
+                <div class="field">
+                    <label asp-for="Name"></label>
+                    <input asp-for="Name" class="input" placeholder="Adınız Soyadınız" />
+                    <span asp-validation-for="Name" class="field-error"></span>
+                </div>
+                <div class="field-grid-2">
+                    <div class="field">
+                        <label asp-for="Email"></label>
+                        <input asp-for="Email" class="input" autocomplete="email" placeholder="ornek@gmail.com" />
+                        <span asp-validation-for="Email" class="field-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Phone"></label>
+                        <input asp-for="Phone" class="input" placeholder="05xx xxx xx xx" />
+                        <span asp-validation-for="Phone" class="field-error"></span>
+                    </div>
+                </div>
+                <div class="field-grid-2">
+                    <div class="field">
+                        <label asp-for="Password"></label>
+                        <input asp-for="Password" class="input" placeholder="En az 8 karakter" />
+                        <span asp-validation-for="Password" class="field-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="ConfirmPassword"></label>
+                        <input asp-for="ConfirmPassword" class="input" placeholder="Şifre tekrarı" />
+                        <span asp-validation-for="ConfirmPassword" class="field-error"></span>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Hesap Oluştur</button>
+            </form>
+            <p class="mt-md text-center" style="font-size:0.88rem;">
+                Zaten üye misiniz? <a asp-controller="Auth" asp-action="Login" style="color:var(--bronze); font-weight:600;">Giriş yapın</a>
+            </p>
+        </div>
+    </div>
+</section>

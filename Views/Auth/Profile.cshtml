@@ -1,0 +1,68 @@
+@model ProfileViewModel
+@{
+    ViewData["Title"] = "Hesabım";
+}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow">Üyelik Özeti · @Model.Role</span>
+        <h1>@Model.Name</h1>
+        <p>@Model.Email · @Model.ReservationCount rezervasyon · @Model.ReviewCount yorum · @Model.FavoriteDishes.Count favori</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container-narrow">
+        <div class="panel">
+            <h2 style="font-size:2rem; margin-bottom:20px;">Profil Bilgilerini Güncelle</h2>
+            <form asp-controller="Auth" asp-action="Profile" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly"></div>
+                <div class="field-grid-2">
+                    <div class="field">
+                        <label asp-for="Name"></label>
+                        <input asp-for="Name" class="input" />
+                        <span asp-validation-for="Name" class="field-error"></span>
+                    </div>
+                    <div class="field">
+                        <label asp-for="Phone"></label>
+                        <input asp-for="Phone" class="input" placeholder="05xx xxx xx xx" />
+                        <span asp-validation-for="Phone" class="field-error"></span>
+                    </div>
+                </div>
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="input" readonly />
+                </div>
+                <div class="field">
+                    <label asp-for="NewPassword"></label>
+                    <input asp-for="NewPassword" class="input" placeholder="Değiştirmek istemiyorsanız boş bırakın" />
+                    <span asp-validation-for="NewPassword" class="field-error"></span>
+                </div>
+                <button type="submit" class="btn btn-dark">Değişiklikleri Kaydet</button>
+            </form>
+        </div>
+
+        @if (Model.FavoriteDishes.Count > 0)
+        {
+            <div class="mt-lg">
+                <span class="eyebrow">Kaydedilenler</span>
+                <h2 style="font-size:2rem; margin-bottom:20px;">Favori Yemeklerim</h2>
+                <div class="dish-grid">
+                    @foreach (var d in Model.FavoriteDishes)
+                    {
+                        <partial name="_DishCard" model="d" />
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="panel mt-lg" style="border-color:#e4c0bb;">
+            <h3 style="font-size:1.5rem; color:var(--terracotta);">Hesabı Sil</h3>
+            <p class="muted mt-sm">Bu işlem tüm rezervasyon ve yorumlarınızla birlikte hesabınızı kalıcı olarak siler.</p>
+            <form asp-controller="Auth" asp-action="DeleteAccount" method="post" data-confirm="Hesabınızı kalıcı olarak silmek istediğinize emin misiniz?">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-danger btn-sm mt-md">Hesabımı Kalıcı Olarak Sil</button>
+            </form>
+        </div>
+    </div>
+</section>

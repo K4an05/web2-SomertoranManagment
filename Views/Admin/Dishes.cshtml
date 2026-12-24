@@ -1,0 +1,42 @@
+@model List<Dish>
+@{
+    ViewData["Title"] = "Yemek Yönetimi";
+}
+<section class="page-hero">
+    <div class="container" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px;">
+        <div><span class="eyebrow">Yemekler &amp; Malzemeler</span><h1>Yemekler (@Model.Count)</h1></div>
+        <a asp-action="CreateDish" class="btn btn-primary">+ Yeni Yemek Ekle</a>
+    </div>
+</section>
+<section class="section-sm">
+    <div class="container">
+        <partial name="_AdminNav" />
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Görsel</th><th>Ad</th><th>Kategori</th><th>Fiyat</th><th>Süre</th><th>İşlemler</th></tr></thead>
+                <tbody>
+                    @foreach (var d in Model)
+                    {
+                        <tr>
+                            <td><img src="@(string.IsNullOrWhiteSpace(d.ImageUrl) ? "/images/hero.jpg" : d.ImageUrl)" class="thumb" alt="@d.Name" /></td>
+                            <td><strong>@d.Name</strong><div class="muted" style="font-size:0.78rem;">/@d.Slug</div></td>
+                            <td>@d.CategoryName</td>
+                            <td><strong>@d.Price.ToString("N0") ₺</strong></td>
+                            <td>@d.Minutes dk</td>
+                            <td>
+                                <div class="actions-row">
+                                    <a asp-controller="Menu" asp-action="Details" asp-route-slug="@d.Slug" class="btn btn-outline-dark btn-sm">Gör</a>
+                                    <a asp-action="EditDish" asp-route-id="@d.Id" class="btn btn-dark btn-sm">Düzenle</a>
+                                    <form asp-action="DeleteDish" asp-route-id="@d.Id" method="post" data-confirm="'@d.Name' silinsin mi?">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,32 @@
+@model ResetPasswordViewModel
+@{
+    ViewData["Title"] = "Yeni Şifre Belirle";
+}
+<section class="section">
+    <div class="container">
+        <div class="auth-wrap panel">
+            <span class="eyebrow">Doğrulama</span>
+            <h1 class="section-title" style="font-size:2.4rem;">Yeni Şifre Belirle</h1>
+            <form asp-controller="Auth" asp-action="Reset" method="post" class="mt-md">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly"></div>
+                <div class="field">
+                    <label asp-for="Email"></label>
+                    <input asp-for="Email" class="input" />
+                    <span asp-validation-for="Email" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Code"></label>
+                    <input asp-for="Code" class="input" maxlength="6" inputmode="numeric" placeholder="6 haneli kod" />
+                    <span asp-validation-for="Code" class="field-error"></span>
+                </div>
+                <div class="field">
+                    <label asp-for="Password"></label>
+                    <input asp-for="Password" class="input" placeholder="En az 8 karakter" />
+                    <span asp-validation-for="Password" class="field-error"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Şifreyi Güncelle</button>
+            </form>
+        </div>
+    </div>
+</section>

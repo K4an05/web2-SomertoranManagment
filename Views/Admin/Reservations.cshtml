@@ -1,0 +1,53 @@
+@model List<Reservation>
+@{
+    ViewData["Title"] = "Rezervasyon Yönetimi";
+    var filterStatus = ViewBag.FilterStatus as string ?? "Tümü";
+    var statuses = ViewBag.Statuses as string[] ?? ["Beklemede", "Onaylandı", "Tamamlandı", "İptal"];
+}
+<section class="page-hero">
+    <div class="container"><span class="eyebrow">Yönetim · Slot Senkronizasyonu</span><h1>Tüm Rezervasyonlar (@Model.Count)</h1></div>
+</section>
+<section class="section-sm">
+    <div class="container">
+        <partial name="_AdminNav" />
+        <div class="filter-pills" style="margin-bottom:22px;">
+            <a asp-action="Reservations" class="pill @(filterStatus == "Tümü" ? "active" : "")">Tümü</a>
+            @foreach (var st in statuses)
+            {
+                <a asp-action="Reservations" asp-route-durum="@st" class="pill @(filterStatus == st ? "active" : "")">@st</a>
+            }
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>#</th><th>Misafir</th><th>Tarih &amp; Saat</th><th>Masa</th><th>Kişi</th><th>Durum</th><th>Sil</th></tr></thead>
+                <tbody>
+                    @foreach (var r in Model)
+                    {
+                        <tr>
+                            <td>@r.Id</td>
+                            <td><strong>@(r.User?.Name ?? $"#{r.UserId}")</strong><div class="muted" style="font-size:0.78rem;">@r.User?.Email</div></td>
+                            <td>@r.Day?.Date.ToString("dd.MM.yyyy") · <strong>@r.Hour?.Label</strong></td>
+                            <td>@r.Table?.TableNo <div class="muted" style="font-size:0.75rem;">@r.Table?.Location</div></td>
+                            <td>@r.Guests kişi</td>
+                            <td>
+                                <form asp-action="UpdateReservationStatus" asp-route-id="@r.Id" method="post" class="actions-row">
+                                    @Html.AntiForgeryToken()
+                                    <select name="status" class="select" style="width:auto; padding:7px 10px; font-size:0.82rem;">
+                                        @foreach (var st in statuses) { <option value="@st" selected="@(r.Status == st)">@st</option> }
+                                    </select>
+                                    <button type="submit" class="btn btn-dark btn-sm">Kaydet</button>
+                                </form>
+                            </td>
+                            <td>
+                                <form asp-action="DeleteReservation" asp-route-id="@r.Id" method="post" data-confirm="Silinip masa slotu açılsın mı?">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
