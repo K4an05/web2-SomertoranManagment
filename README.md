@@ -107,13 +107,17 @@ npm install
 npm run dev
 React uygulamasının backend API adresini okuyabilmesi için frontend klasöründe .env dosyası oluşturabilirsiniz:
 VITE_API_URL=http://localhost:5000
+
+
 🔐 Admin Hesabı Oluşturma
 Önce uygulama üzerinden /uye-ol adresinden kayıt olun. Ardından SQL Server üzerinde hesabı yönetici yapmak için:
 UPDATE dbo.kullanicilar
 SET rol = N'Admin'
 WHERE gmail = N'admin@example.com';
+
 Admin paneline şu adresten erişilebilir:
 /yonetim
+
 📁 Proje Yapısı
 restoran/
 ├── backend/
@@ -128,6 +132,7 @@ restoran/
 └── frontend/
     ├── public/
     └── src/
+
 🔌 Önemli API Adresleri
 Amaç	Adres
 Kayıt	POST /api/auth/register
@@ -139,13 +144,16 @@ Rezervasyon oluşturma	POST /api/reservations
 Yorum listesi	GET /api/dishes/{slug}/reviews
 Yorum ekleme	POST /api/dishes/{slug}/reviews
 SignalR Hub	/hubs/reviews
+
 🧪 Derleme
 Frontend production derlemesi:
 cd frontend
 npm run build
+
 Backend derlemesi:
 cd backend
 dotnet build
+
 ⚠️ Dikkat
 appsettings.json dosyasındaki JWT anahtarını paylaşmayın.
 SMTP ve sosyal giriş bilgilerini kaynak kodda açık tutmak yerine kullanıcı ortamında saklayın.
